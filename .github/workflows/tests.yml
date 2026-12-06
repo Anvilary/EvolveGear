@@ -1,0 +1,88 @@
+name: Deterministic validation
+
+on:
+  push:
+    branches: [main, 'release/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.14']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+      - run: python -m pip install pytest==9.0.2
+      - run: python -m pytest -ra --tb=short
+
+  artifacts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14'
+      - run: python -m pip install build==1.6.1 setuptools==84.2.1
+      - run: |
+          set -eu
+          revision="$(git rev-parse HEAD)"
+          SOURCE_DATE_EPOCH="$(git show -s --format=%ct "$revision")"
+          export SOURCE_DATE_EPOCH
+          mkdir "$RUNNER_TEMP/build-source" dist
+          git archive --output="$RUNNER_TEMP/source.tar" "$revision"
+          tar -xf "$RUNNER_TEMP/source.tar" -C "$RUNNER_TEMP/build-source"
+          python -m build --no-isolation --outdir "$PWD/dist" "$RUNNER_TEMP/build-source"
+          python scripts/release_candidate.py build "$revision" dist/evolvegear-0.1.0-runtime.tar.gz
+          python scripts/verify_release.py dist "$RUNNER_TEMP/release.json" --expected-revision "$revision"
+          python -m venv "$RUNNER_TEMP/evolvegear-venv"
+          export TOKENECONOMIZER_HOME="$RUNNER_TEMP/evolvegear-state"
+          "$RUNNER_TEMP/evolvegear-venv/bin/python" -m pip install --no-index dist/*.whl
+          "$RUNNER_TEMP/evolvegear-venv/bin/evolvegear" --version
+          "$RUNNER_TEMP/evolvegear-venv/bin/te" status --host codex --cwd "$RUNNER_TEMP"
+          runtime=dist/evolvegear-0.1.0-runtime.tar.gz
+          python scripts/release_candidate.py init "$RUNNER_TEMP/runtime"
+          python scripts/release_candidate.py install "$RUNNER_TEMP/runtime" "$runtime" \
+            --sha256 "$(sha256sum "$runtime" | cut -d ' ' -f1)"
+          python scripts/release_candidate.py activate "$RUNNER_TEMP/runtime" "$(git rev-parse HEAD)"
+          "$RUNNER_TEMP/runtime/current/marketplace/tokeneconomizer/scripts/te" --version
+
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+      - run: npm install -g @openai/codex@0.169.0 @opencode/cli@2.2.6
+      - run: python -m pip install pytest==9.0.2
+      - run: python -m pytest -ra --tb=short tests/test_codex_cli.py tests/test_sidecall_security.py tests/test_opencode_plugin.py
+        env:
+          TE_CODEX_E2E: '1'
+          TE_OPENCODE_E2E: '1'

@@ -1,0 +1,16 @@
+name: Bug report
+description: Report a reproducible EvolveGear product defect.
+body:
+  - type: input
+    id: version
+    attributes:
+      label: EvolveGear revision, Python, OS and agent version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include expected and actual behavior. Use synthetic data and omit credentials and private session logs.
+    validations:
+      required: true

@@ -1,0 +1,20 @@
+EvolveGear
+Maintained independently by Anvilary Tools, Gear Series.
+
+Based on Microsoft TokenEconomizer, commit 7993da53b42288263e2837c96707a2fc30f90066.
+Copyright (c) Microsoft Corporation. Distributed under MIT. See LICENSE.
+https://github.com/microsoft/TokenEconomizer
+
+The TokenEconomizer research was authored by Aaron J. Li, Weijia Xu,
+Chandan Singh, Zixiao Chen, Jeevana Priya Inala, Charlotte Siska,
+Acar Tamersoy, Bin Yu, Ion Stoica, Michel Galley and Jianfeng Gao.
+https://arxiv.org/abs/2610.22732
+
+tokeneconomizer/diagnostics/agentrx_ir.py incorporates the validate_ir
+function from microsoft/AgentRx, commit 7a18c79708e7671be15124460f4f7296107c2a55,
+agentrx/ir/trajectory_ir.py. Copyright (c) Microsoft Corporation.
+The original MIT notice is reproduced in the source file.
+https://github.com/microsoft/AgentRx
+
+Original upstream software authorship is recorded in the Microsoft TokenEconomizer repository.
+EvolveGear is an independent distribution with no Microsoft endorsement.

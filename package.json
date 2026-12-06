@@ -1,0 +1,22 @@
+{
+  "name": "tokeneconomizer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EvolveGear provides persistent operational learning for AI coding agents.",
+  "keywords": [
+    "pi-package",
+    "cost",
+    "tokens",
+    "context"
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/Anvilary/EvolveGear",
+  "pi": {
+    "extensions": [
+      "./plugin/pi/tokeneconomizer.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  }
+}

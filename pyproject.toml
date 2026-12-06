@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evolvegear"
+dynamic = ["version"]
+description = "Persistent operational learning and cross-agent knowledge sharing for AI coding agents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+maintainers = [{ name = "Anvilary Tools" }]
+keywords = ["coding-agents", "operational-learning", "developer-tools"]
+
+# The package is STDLIB-ONLY: the three mechanisms, the trace reader, the ledger and the plugin
+# runtime import nothing outside the standard library, so it runs on any Python >=3.10 with zero
+# install-time dependencies.
+dependencies = []
+
+[project.scripts]
+# The plugin's command line (status, microskills, toolprune, config, ...). The plugin ships its
+# own launcher (plugin/scripts/te) and does not need the package installed.
+te = "tokeneconomizer.plugin.cli:main"
+evolvegear = "tokeneconomizer.plugin.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Anvilary/EvolveGear"
+Documentation = "https://github.com/Anvilary/EvolveGear/tree/main/docs"
+
+[project.optional-dependencies]
+# Test suite is offline (no Docker / no datasets).
+test = ["pytest>=7.0"]
+# The repo-map external baseline (experiments/te_bench/baselines/repomap.py) generates aider's
+# token-budgeted map on the HOST -- the task container's Python is pinned to the issue's
+# era and cannot run a modern tree-sitter stack. This is the ONLY baseline with a host
+# dependency: rtk ships a static binary and Serena installs itself in-container.
+#
+# It stays an EXTRA: aider is imported inside `preflight()`, and the generator both the
+# baseline and the plugin's opt-in map run (tokeneconomizer/plugin/repomap_gen.py) is a subprocess
+# that nothing imports, so `import tokeneconomizer` keeps its zero-dependency guarantee. A
+# machine that will never make a repo map never needs aider installed.
+baselines = ["aider-chat>=0.60"]
+
+[tool.setuptools.packages.find]
+# The package contains only the installed runtime. Offline experiment tooling stays in source.
+include = ["tokeneconomizer*"]
+exclude = ["experiments*", "te_harness*", "tests*", "scripts*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "tokeneconomizer.__version__"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "experiments/tests"]
+addopts = "-q"

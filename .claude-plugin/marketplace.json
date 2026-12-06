@@ -1,0 +1,14 @@
+{
+  "name": "tokeneconomizer",
+  "owner": {
+    "name": "Anvilary Tools"
+  },
+  "description": "EvolveGear provides persistent operational learning for AI coding agents.",
+  "plugins": [
+    {
+      "name": "tokeneconomizer",
+      "source": "./plugin",
+      "description": "Persistent operational learning and cross-agent knowledge sharing."
+    }
+  ]
+}

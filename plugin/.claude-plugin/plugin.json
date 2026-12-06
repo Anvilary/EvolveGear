@@ -1,0 +1,21 @@
+{
+  "name": "tokeneconomizer",
+  "displayName": "EvolveGear",
+  "version": "0.1.0",
+  "description": "EvolveGear provides persistent operational learning for AI coding agents.",
+  "author": {
+    "name": "Anvilary Tools"
+  },
+  "repository": "https://github.com/Anvilary/EvolveGear",
+  "license": "MIT",
+  "commands": "./slash-commands/",
+  "keywords": [
+    "cost",
+    "tokens",
+    "context",
+    "hooks",
+    "micro-skills",
+    "tool-pruning",
+    "failure-loops"
+  ]
+}
