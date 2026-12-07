@@ -51,7 +51,16 @@ the turns that ended green seed the repository's envelope (`replay_envelope`).
      "plan": [{"id", "path", "started", "ended"}], "next", "imported", "skipped": {why: n},
      "over_limit", "attempt": {"id", "n"}, "started", "heartbeat", "finished", "noticed"}
 """
-import fcntl
+try:
+    import fcntl
+except ImportError:          # pragma: no cover - Windows
+    fcntl = None
+
+try:
+    import msvcrt
+except ImportError:          # pragma: no cover - POSIX
+    msvcrt = None
+
 import fnmatch
 import hashlib
 import json
@@ -2657,8 +2666,14 @@ def _is_lock_held(lock_path):
     except OSError:
         return False
     try:
-        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        fcntl.flock(fd, fcntl.LOCK_UN)
+        if fcntl is not None:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(fd, fcntl.LOCK_UN)
+        elif msvcrt is not None:
+            os.lseek(fd, 0, os.SEEK_SET)
+            msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+            os.lseek(fd, 0, os.SEEK_SET)
+            msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
         return False
     except BlockingIOError:
         return True
