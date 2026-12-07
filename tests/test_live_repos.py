@@ -701,7 +701,7 @@ def test_a_change_where_the_state_is_read_only_is_refused_whole(tmp_path, env, m
         for d in (st.base, os.path.dirname(st.base)):
             os.chmod(d, 0o700)
     out = capsys.readouterr().out
-    assert out.count("not changed: TokenEconomizer cannot write its state") == 2
+    assert out.count("not changed: EvolveGear cannot write its state") == 2
     assert "Traceback" not in out
     assert not os.path.exists(denylist.settings_path(repo_dir, "claude"))
     assert not os.path.exists(os.path.join(os.path.dirname(st.base), "config.json"))

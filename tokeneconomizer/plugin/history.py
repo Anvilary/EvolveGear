@@ -2280,7 +2280,7 @@ def notice(ctx):
         return None
     if _update(ctx, mark, timeout=HISTORY_LOCK_S) is None or not out.get("n"):
         return None
-    return (f"TokenEconomizer read {out['n']} earlier session(s) of {ctx.repo.label} from "
+    return (f"EvolveGear read {out['n']} earlier session(s) of {ctx.repo.label} from "
             f"{HOST_LABEL.get(ctx.host.name, 'Claude Code')}'s history.")
 
 

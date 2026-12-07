@@ -1,5 +1,5 @@
 ---
-description: Show the repository facts (micro-skills) TokenEconomizer learned and injects at session start
+description: Show the repository facts (micro-skills) EvolveGear learned and injects at session start
 ---
 Run the command for this shell, then show me its output verbatim in a code block, with no commentary.
 
@@ -18,7 +18,7 @@ if (Test-Path -LiteralPath $meta) {
 } else {
   $err = Join-Path $root 'errors.log'
   $detail = if (Test-Path -LiteralPath $err) { (Get-Content -LiteralPath $err -Tail 3) -join "`n" } else { "start a new chat session or install from a local clone / bundle so the hook writes $meta" }
-  [Console]::Error.WriteLine("TokenEconomizer is not initialized yet ($meta missing): $detail")
+  [Console]::Error.WriteLine("EvolveGear is not initialized yet ($meta missing): $detail")
   cmd /c exit 1
 }
 ```

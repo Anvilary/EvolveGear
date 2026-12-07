@@ -1,4 +1,4 @@
-"""`te` -- inspect and steer what TokenEconomizer does in your sessions.
+"""`te` -- inspect and steer what EvolveGear does in your sessions.
 
     te status                         what it has learned for this repository, and what it did
     te status --explain               explain the current settings and saved learning state
@@ -89,7 +89,7 @@ def _refuse_unwritable(path):
     why = _unwritable(path)
     if why is None:
         return 0
-    print(f"not changed: TokenEconomizer cannot write its state in {path} ({why}). Inside a "
+    print(f"not changed: EvolveGear cannot write its state in {path} ({why}). Inside a "
           f"sandboxed agent, run this command with permission to write outside the workspace "
           f"(Codex asks you to approve it), or run it from a terminal as "
           f"`~/.tokeneconomizer/bin/te {' '.join(sys.argv[1:]) or '...'}`.")
@@ -277,7 +277,7 @@ def cmd_status(args):
     if args.json:
         print(json.dumps(out, indent=2, default=str))
         return 0
-    print(f"TokenEconomizer -- {out['repo']} ({ctx.host.name})")
+    print(f"EvolveGear -- {out['repo']} ({ctx.host.name})")
     print(f"  repository   {ctx.repo.root}, {repos.describe(ctx.repo)}")
     print(f"  state        {out['state']}")
     print(f"  config       microskills={cfg.microskills} toolprune={cfg.toolprune} "

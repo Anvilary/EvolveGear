@@ -180,7 +180,7 @@ def test_the_first_session_start_reads_the_repositorys_history_once_oldest_first
 
     second = start_hook(env, repo, "new2", tmp_path)
     assert CLAIM in second["hookSpecificOutput"]["additionalContext"]
-    assert ("TokenEconomizer read 4 earlier session(s) of acme/widget from Claude Code's "
+    assert ("EvolveGear read 4 earlier session(s) of acme/widget from Claude Code's "
             "history.") in second["systemMessage"]
     assert "earlier session" not in start_hook(env, repo, "new3", tmp_path).get(
         "systemMessage", "")

@@ -1,5 +1,5 @@
 ---
-description: Show what TokenEconomizer has learned for this repository and what it has done
+description: Show what EvolveGear has learned for this repository and what it has done
 ---
 Run the command for this shell, then show me its output verbatim in a code block. Add nothing unless the output contains a warning, in which case explain the warning in one sentence.
 
@@ -18,7 +18,7 @@ if (Test-Path -LiteralPath $meta) {
 } else {
   $err = Join-Path $root 'errors.log'
   $detail = if (Test-Path -LiteralPath $err) { (Get-Content -LiteralPath $err -Tail 3) -join "`n" } else { "start a new chat session or install from a local clone / bundle so the hook writes $meta" }
-  [Console]::Error.WriteLine("TokenEconomizer is not initialized yet ($meta missing): $detail")
+  [Console]::Error.WriteLine("EvolveGear is not initialized yet ($meta missing): $detail")
   cmd /c exit 1
 }
 ```

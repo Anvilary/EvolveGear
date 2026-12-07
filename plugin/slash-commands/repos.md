@@ -1,5 +1,5 @@
 ---
-description: List every repository TokenEconomizer keeps state for, or merge one repository's state into another
+description: List every repository EvolveGear keeps state for, or merge one repository's state into another
 argument-hint: "[list | migrate | merge KEY [INTO]]"
 ---
 The arguments I typed after the command are: "$ARGUMENTS" (it lists the repositories when there are none).
@@ -20,7 +20,7 @@ if (Test-Path -LiteralPath $meta) {
 } else {
   $err = Join-Path $root 'errors.log'
   $detail = if (Test-Path -LiteralPath $err) { (Get-Content -LiteralPath $err -Tail 3) -join "`n" } else { "start a new chat session or install from a local clone / bundle so the hook writes $meta" }
-  [Console]::Error.WriteLine("TokenEconomizer is not initialized yet ($meta missing): $detail")
+  [Console]::Error.WriteLine("EvolveGear is not initialized yet ($meta missing): $detail")
   cmd /c exit 1
 }
 ```

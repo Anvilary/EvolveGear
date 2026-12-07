@@ -880,7 +880,7 @@ def test_codex_gets_its_commands_as_plugin_skills_and_no_one_else_does():
     """Codex has no plugin slash commands; its plugins carry skills. Ours live outside `skills/`,
     which Claude Code and Copilot would load beside their slash commands. Codex lists a plugin's
     skills under the plugin's name (0.163.0), so `status` is `$tokeneconomizer:status`, as the
-    slash command is `/tokeneconomizer:status`; each description names TokenEconomizer, which is
+    slash command is `/tokeneconomizer:status`; each description names EvolveGear, which is
     what a request in plain words, or a Codex that lists the bare name, matches on. Codex on
     Windows runs commands in PowerShell, which hands the extensionless `bin/te` to its file
     association instead of running it, so each skill also has a PowerShell block that runs what
@@ -898,7 +898,7 @@ def test_codex_gets_its_commands_as_plugin_skills_and_no_one_else_does():
     for name in names:
         text = open(os.path.join(root, name, "SKILL.md"), encoding="utf-8").read()
         assert text.startswith(f'---\nname: "{name}"\ndescription: >\n')
-        assert "TokenEconomizer" in text.split("\n")[3]
+        assert "EvolveGear" in text.split("\n")[3]
         cmd = re.search(r'bin/te" --host codex --cwd "\$\(pwd\)" (\w+)', text)
         assert cmd and cmd.group(1) in subcommands and cmd.group(1) == name
         block = _codex_powershell_block(name)

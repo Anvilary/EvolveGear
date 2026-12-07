@@ -1,5 +1,5 @@
 ---
-description: Review the tools TokenEconomizer left out of this repository's sessions, give them back, or apply a waiting proposal
+description: Review the tools EvolveGear left out of this repository's sessions, give them back, or apply a waiting proposal
 argument-hint: "[show | apply [TOOL ...] | restore [TOOL ...] | refresh-catalog | measure]"
 ---
 The arguments I typed after the command are: "$ARGUMENTS" (it shows the proposal when there are none).
@@ -20,7 +20,7 @@ if (Test-Path -LiteralPath $meta) {
 } else {
   $err = Join-Path $root 'errors.log'
   $detail = if (Test-Path -LiteralPath $err) { (Get-Content -LiteralPath $err -Tail 3) -join "`n" } else { "start a new chat session or install from a local clone / bundle so the hook writes $meta" }
-  [Console]::Error.WriteLine("TokenEconomizer is not initialized yet ($meta missing): $detail")
+  [Console]::Error.WriteLine("EvolveGear is not initialized yet ($meta missing): $detail")
   cmd /c exit 1
 }
 ```

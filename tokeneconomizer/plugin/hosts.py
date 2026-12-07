@@ -176,7 +176,7 @@ class Host:
     def relay(self, text):
         """What the model is asked, so that it passes `text` on to the person, word for word.
         The notice is the person's to act on: it does not change the model's task."""
-        return ("TokenEconomizer, a plugin the user runs, has a notice for them, and their main "
+        return ("EvolveGear, a plugin the user runs, has a notice for them, and their main "
                 "view does not show plugin messages. Put this line, word for word, in your next "
                 f"message to the user, and again in your final reply:\n\n{text}\n\nIt is for "
                 "the user to act on; it does not change your task.")
@@ -672,7 +672,7 @@ class Cursor(Host):
     """Cursor Agent hooks, translated to the shared live-controller contract.
 
     Cursor's JSONL transcript records prompts and tool requests, but not tool results or token
-    usage. The adapter therefore keeps only the hook events TokenEconomizer needs in its private
+    usage. The adapter therefore keeps only the hook events EvolveGear needs in its private
     state directory and reconstructs a Claude-shaped trace from those events. Session economics
     remain unpriced until Cursor exposes per-session usage in a supported interface.
     """

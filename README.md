@@ -1,30 +1,45 @@
+![Anvilary Tools](https://raw.githubusercontent.com/Anvilary/.github/1fb5a3122a855e5a6c813acbbe1fee10b39cd165/profile/assets/anvilary-readme-banner-1920x640.png)
+
 # EvolveGear
+
+**Persistent operational learning for AI coding agents.**
+
+An open-source project from [Anvilary Tools](https://anvilary.tools), part of the **Gear Series**.
 
 **Learn. Share. Improve.**
 
-**Persistent operational learning for AI coding agents.** An [Anvilary Tools](https://anvilary.tools) product in the **Gear Series**.
+Coding agents can rediscover the same broken command or missing dependency every time they open a repository. EvolveGear learns from observed failures and successful repairs in local session records. It can suggest a working command in a later session when enough independent evidence supports the repair and the current checkout meets its prerequisites.
 
-Coding agents can rediscover the same broken command, missing dependency or repository convention in every new session. EvolveGear can learn from observed tool execution and give a later session a short, applicable recommendation. A failed command followed by a verified working alternative is one source of evidence. Repeated observations, provenance and applicability checks determine whether a recommendation can be reused.
-
-With an explicitly configured shared bank, compatible agents can reuse qualified evidence for the same repository and environment. Codex can, for example, benefit from a repair observed by Antigravity. This is operational learning from local records. The agents' model weights are unaffected.
+Learning and retrieval are local-first. The deterministic learning mode uses no auxiliary inference. An explicitly configured shared bank lets compatible agents, such as Codex and Antigravity, reuse qualified evidence within the same repository and trust boundary. Separate profile state and namespaces scope what each agent can retrieve.
 
 ## Quick start
 
-Use Python 3.10 or later and the native CLI for your agent. Follow the [installation walkthrough](docs/INSTALLATION.md) to verify the wheel and runtime archive, activate the exact release, and register it with your agent. The wheel is optional for native users. Its standalone `evolvegear` and `te` commands use the same state when pointed at the same `TOKENECONOMIZER_HOME`.
+Use Python 3.10 or later. Verify the release archive, activate its exact revision, and register it with your native agent. The optional wheel installs `evolvegear` and the compatible `te` command. [Installation, activation and rollback](docs/INSTALLATION.md)
 
-## Compatibility and evidence
+Enable deterministic learning in the same state root the agent uses. This example uses the standalone CLI and Codex.
 
-Codex, Claude Code and Antigravity are the primary cross-agent learning integrations. The release qualification uses synthetic transcript and hook fixtures for cross-agent transfer, incompatible environments, duplication and contradiction. Native package and CLI results have their own scope. Pi can use a separate private state root. See the [integration matrix](docs/INSTALLATION.md#native-integrations) for other host adapters and experimental surfaces.
+```sh
+export TOKENECONOMIZER_HOME="$HOME/.local/state/evolvegear"
+evolvegear config set microskills=envfacts --global --host codex
+evolvegear status --explain --host codex
+```
 
-EvolveGear has no live comparative performance result for this release. The original TokenEconomizer paper measured average token-cost reductions of 18.4–30.9% across its tested Claude Code, Codex and Copilot CLI settings with comparable task success. Those are upstream research results. [TokenEconomizer paper](https://arxiv.org/abs/2610.22732)
+> [!IMPORTANT]
+> Keep profiles separate by default. Share a bank only across profiles inside the same trust boundary and use a dedicated namespace. A recommendation is advisory. EvolveGear checks repository and environment applicability before rendering it. [Configuration and privacy](docs/PLUGIN.md)
 
-## Documentation
+## Compatibility and qualification
 
-- [Installation, host integrations, updates and rollback](docs/INSTALLATION.md)
-- [Configuration, privacy, history and CLI](docs/PLUGIN.md)
-- [Learning architecture and state lifecycle](docs/ARCHITECTURE.md)
-- [Development, support and attribution](docs/README.md)
+Codex, Claude Code and Antigravity CLI are the primary cross-agent learning integrations. The integration matrix documents other hosts, the evidence for each, and experimental support. Keep Pi in a private state root unless you deliberately qualify a shared deployment. [Native integrations and limitations](docs/INSTALLATION.md#native-integrations)
+
+Deterministic fixtures cover qualified transfer, incompatible environments and namespace isolation. Live comparative measurements are pending. [Benchmark status](docs/BENCHMARKS.md)
+
+<details>
+<summary>Architecture, maintenance and compatibility identifiers</summary>
+
+The Python namespace and native plugin identifier remain `tokeneconomizer`. State paths and `TOKENECONOMIZER_*` environment variables retain their compatibility meanings. [Architecture and state lifecycle](docs/ARCHITECTURE.md), [documentation and support](docs/README.md)
+
+</details>
 
 ## Origins
 
-EvolveGear extends the research and software foundations of [Microsoft TokenEconomizer](https://github.com/microsoft/TokenEconomizer) at revision `7993da53b42288263e2837c96707a2fc30f90066`. Anvilary Tools maintains this independent distribution. The upstream research citation, authors and software notices are in [NOTICE](NOTICE) and [Attribution](docs/ATTRIBUTION.md). See the [MIT license](LICENSE).
+EvolveGear is an independently maintained derivative of Microsoft TokenEconomizer, distributed under the original MIT license. The pinned upstream revision, research authors, and AgentRx attribution are documented in the source provenance. [Source provenance](docs/ATTRIBUTION.md), [NOTICE](NOTICE), [MIT license](LICENSE)

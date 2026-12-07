@@ -358,7 +358,7 @@ def main():
             getattr(sys.stdin, "buffer", sys.stdin).read()     # bytes: no locale to decode with
             sys.stdout.write("{}\n")
             return 0
-        sys.stderr.write("TokenEconomizer needs Python >= %d.%d (this is %s); set TE_PYTHON\n"
+        sys.stderr.write("EvolveGear needs Python >= %d.%d (this is %s); set TE_PYTHON\n"
                          % (MIN_VERSION[0], MIN_VERSION[1], sys.version.split()[0]))
         return 1
     # Everything the plugin writes under its state root is derived from the agents' session
@@ -379,7 +379,7 @@ def main():
         if core is None:
             _say_missing(os.environ["TE_PLUGIN_ROOT"])
             if mode != "hook":
-                sys.stderr.write("TokenEconomizer: its core package was not found next to the "
+                sys.stderr.write("EvolveGear: its core package was not found next to the "
                                  "plugin at %s (see ~/.tokeneconomizer/errors.log)\n"
                                  % os.environ["TE_PLUGIN_ROOT"])
                 return 1

@@ -140,12 +140,11 @@ from learning, never break a session.
 ```sh
 droid plugin uninstall tokeneconomizer@tokeneconomizer-droid --scope user
 droid plugin marketplace remove tokeneconomizer-droid
-rm -rf ~/.tokeneconomizer
 ```
 
 The plugin writes nothing to `~/.factory/settings.json`, `~/.factory/hooks.json` or any
 repository file: its hooks come from the plugin directory, its state from `~/.tokeneconomizer`.
-Deleting that directory forgets everything it learned.
+Keep the state directory and any external shared bank to preserve learned knowledge.
 
 ## Compatibility
 

@@ -1,4 +1,4 @@
-"""TokenEconomizer for Hermes Agent (NousResearch/hermes-agent).
+"""EvolveGear for Hermes Agent (NousResearch/hermes-agent).
 
 Hermes's plugins are Python functions on its hooks, in the gateway process that runs every
 session, so this plugin speaks the hook protocol the other agents use on Hermes's behalf: each
@@ -449,4 +449,4 @@ def register(ctx):
     ctx.register_hook("on_session_finalize", bridge.on_session_finalize)
     ctx.register_hook("on_session_reset", bridge.on_session_reset)
     if hasattr(ctx, "register_command"):              # older Hermes has none
-        ctx.register_command("te", bridge.command, description="TokenEconomizer status and settings")
+        ctx.register_command("te", bridge.command, description="EvolveGear status and settings")

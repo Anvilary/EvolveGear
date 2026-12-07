@@ -1,5 +1,5 @@
 {
-  "description": "TokenEconomizer on the GitHub Copilot CLI: inject learned repo facts at session start, guard prompt-turns against failing loops, and fold each finished session into what is learned.",
+  "description": "EvolveGear on the GitHub Copilot CLI: inject learned repo facts at session start, guard prompt-turns against failing loops, and fold each finished session into what is learned.",
   "hooks": {
     "SessionStart": [
       {

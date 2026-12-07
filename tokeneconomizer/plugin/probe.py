@@ -196,7 +196,7 @@ def run(sessions=6, model=None, keep=False, cli="copilot", out=print):
         env = _session_env(state, trap)
         route = ("BYOK " + (os.environ.get("COPILOT_PROVIDER_TYPE") or "openai")
                  if os.environ.get("COPILOT_PROVIDER_BASE_URL") else "Copilot subscription")
-        out(f"TokenEconomizer probe -- Copilot ({route}), model {model or '(Copilot default)'}, "
+        out(f"EvolveGear probe -- Copilot ({route}), model {model or '(Copilot default)'}, "
             f"plugin {plugin}")
         if not base:
             out("  note: Copilot trusts no folder here, so the deny list cannot take effect "

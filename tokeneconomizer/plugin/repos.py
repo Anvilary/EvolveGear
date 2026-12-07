@@ -748,7 +748,7 @@ def migration_notice(root, command="te repos"):
             return None
         m["noticed"] = True
         ist.write(INDEX, idx)
-    return (f"TokenEconomizer: state recorded by an earlier version is now filed by repository "
+    return (f"EvolveGear: state recorded by an earlier version is now filed by repository "
             f"({m.get('sessions', 0)} session(s) moved, {m.get('merged', 0)} directory(ies) "
             f"merged; nothing deleted) -- see `{command}`.")
 
@@ -882,4 +882,4 @@ def home_git_note(env=None):
         return (f"{home} is a git repository; it is the repository of sessions started there, "
                 f"not of the unversioned directories below it")
     return (f"{home}/.git exists but is not a git repository (git ignores it, and so does "
-            f"TokenEconomizer)")
+            f"EvolveGear)")

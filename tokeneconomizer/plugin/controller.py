@@ -192,7 +192,7 @@ class LiveController:
                     if seen.get("injection") != digest:
                         if not self.host.suppress_start_info_notices:
                             outputs.append(self.host.notice(
-                                f"TokenEconomizer: added {n_facts} learned fact(s) about "
+                                f"EvolveGear: added {n_facts} learned fact(s) about "
                                 f"{self.ctx.repo.label} to this session's context "
                                 f"(review with `{self._cmd('microskills')}`)."))
                         seen["injection"] = digest
@@ -213,7 +213,7 @@ class LiveController:
                          "extension, which these calls load only from `pi_extensions`; `pi_cli` "
                          "names the `pi` they run)"}.get(self.host.name, "")
             outputs.append(self.host.notice(
-                f"TokenEconomizer: the plugin's own model calls go through "
+                f"EvolveGear: the plugin's own model calls go through "
                 f"`{sidecall.call_name(self.host.name)}`, "
                 f"which answered that it is not signed in{why}, so they are paused; facts that "
                 f"need no model call are still learned, and the loop guard redirects only at its "
@@ -285,7 +285,7 @@ class LiveController:
                            denylist.copilot_folder_trusted(root) if self.host.name == "copilot"
                            else None)
                 out.append(self.host.notice(
-                    f"TokenEconomizer removed {len(mine)} {unit}(s) this repository's sessions "
+                    f"EvolveGear removed {len(mine)} {unit}(s) this repository's sessions "
                     f"never used ({few(mine)}), from this session on. Review with `{cmd}`; "
                     f"`{cmd} restore` gives them back."
                     + (" (The agent reads that setting only in a trusted folder: trust this "
@@ -306,7 +306,7 @@ class LiveController:
             history_only = bool(prop)
         if prop and seen.get("untool") != ",".join(prop):
             out.append(self.host.notice(
-                f"TokenEconomizer: {len(prop)} {unit}(s) went unused in this repository's recent "
+                f"EvolveGear: {len(prop)} {unit}(s) went unused in this repository's recent "
                 f"sessions ({few(prop)})"
                 + (", counting sessions from before the plugin" if history_only else "")
                 + f". Review with `{cmd}`; "
@@ -391,7 +391,7 @@ class LiveController:
         out = [self.host.context(event, block)]
         if not seen.get("repomap"):
             out.append(self.host.notice(
-                f"TokenEconomizer: added a map of {self.ctx.repo.label}'s key files and symbols "
+                f"EvolveGear: added a map of {self.ctx.repo.label}'s key files and symbols "
                 f"to this session's context (~{len(block) // 4} tokens; `repomap=off` to stop)."))
             seen["repomap"] = True
         return out
@@ -605,7 +605,7 @@ class LiveController:
             s["recovery_hints"] = sorted(given | set(ids))
             self._save(s)
             self._log("recovery_hint", facts=len(ids), ids=ids)
-            body = ("TokenEconomizer: this failure has been repaired here before.\n"
+            body = ("EvolveGear: this failure has been repaired here before.\n"
                     + "\n".join(f"- {ln}" for ln in lines))
             return self.host.context(self.p.get("hook_event_name") or "PostToolUse", body)
         except Exception:
@@ -672,7 +672,7 @@ class LiveController:
                 if not self.cfg.shadow:
                     out = merge_outputs(
                         self.host.context(event, body),
-                        self.host.notice(f"TokenEconomizer nudged this turn ({short}): the "
+                        self.host.notice(f"EvolveGear nudged this turn ({short}): the "
                                          f"same failure kept recurring."))
             elif action == "abort" and not g.abort_delivered:
                 # Still stuck after the redirect. The plugin never stops a turn itself -- the
@@ -684,7 +684,7 @@ class LiveController:
                           delivered="notice")
                 if not self.cfg.shadow:
                     headless = self.ctx.is_headless(self.host.transcript(self.p))
-                    text = (f"TokenEconomizer: this turn still looks stuck after a redirect "
+                    text = (f"EvolveGear: this turn still looks stuck after a redirect "
                             f"({short}, {g.cum_turns} tool calls). {self.host.stop_hint(headless)}")
                     out = self.host.notice(text)
                     if self.host.relays_notices:

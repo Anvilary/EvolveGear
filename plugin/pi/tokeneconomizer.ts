@@ -1,5 +1,5 @@
 /**
- * TokenEconomizer for Pi (earendil-works/pi).
+ * EvolveGear for Pi (earendil-works/pi).
  *
  * Pi has no hook protocol -- extensions are functions on its event bus -- so this extension
  * speaks the one the Claude Code and Codex integrations use, on Pi's behalf: every event
@@ -274,7 +274,7 @@ export default function tokeneconomizer(pi: ExtensionAPI) {
   });
 
   pi.registerCommand("te", {
-    description: "TokenEconomizer: status | microskills | config | repos (what it learned here, what it did)",
+    description: "EvolveGear: status | microskills | config | repos (what it learned here, what it did)",
     getArgumentCompletions: completeTe,
     handler: async (args, ctx) => {
       // `te` splits the line itself (shlex), so a quoted fact id with spaces stays one argument.
