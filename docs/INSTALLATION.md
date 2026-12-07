@@ -2,6 +2,12 @@
 
 Python 3.10 or later is required. The Python runtime uses the standard library. The wheel provides the `evolvegear` and `te` commands. Native integrations require the runtime archive, which carries host manifests, launchers and the embedded Python package. Use a user-owned virtual environment for the wheel.
 
+## Platform support
+
+- **Linux**: supported and qualified on Python 3.10 and 3.14.
+- **Windows**: experimental, with known filesystem, locking, and provenance compatibility failures.
+- **macOS and WSL2**: not independently qualified.
+
 ## Install the native runtime
 
 Run the following in a POSIX shell from the directory containing the downloaded files. Use the full source commit and SHA-256 values from the authenticated release manifest. `set -eu` stops this setup shell on failed checks.

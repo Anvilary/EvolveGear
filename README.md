@@ -29,6 +29,10 @@ evolvegear status --explain --host codex
 
 ## Compatibility and qualification
 
+- **Linux**: supported and qualified (Python 3.10 and 3.14, native Codex and OpenCode integration gates, and reproducible release artifact checks).
+- **Windows**: experimental, with known filesystem, locking, and provenance compatibility failures.
+- **macOS and WSL2**: not independently qualified.
+
 Codex, Claude Code and Antigravity CLI are the primary cross-agent learning integrations. The integration matrix documents other hosts, the evidence for each, and experimental support. Keep Pi in a private state root unless you deliberately qualify a shared deployment. [Native integrations and limitations](docs/INSTALLATION.md#native-integrations)
 
 Deterministic fixtures cover qualified transfer, incompatible environments and namespace isolation. Live comparative measurements are pending. [Benchmark status](docs/BENCHMARKS.md)
