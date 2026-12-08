@@ -1067,6 +1067,11 @@ def _task_signals(task, cwd=None, repo_root=None):
     raw_toks = _TASK_TOKEN_RE.findall(text.lower())
     paths_set = {t.strip("./") for t in raw_toks if "/" in t or "." in t}
     basenames = {t.rsplit("/", 1)[-1] for t in paths_set}
+    stems = set()
+    for t in raw_toks:
+        stem = _file_stem(t.strip("./"))
+        if len(stem) >= 4 and stem not in _STOP_WORDS and stem not in _GENERIC_STEMS:
+            stems.add(stem)
     prefixes = set()
     for p in paths_set:
         parts = p.split("/")
@@ -1075,7 +1080,7 @@ def _task_signals(task, cwd=None, repo_root=None):
     words = {w for t in raw_toks for w in re.split(r"[/._-]+", t)
              if len(w) >= 3 and w not in _STOP_WORDS}
     return {"raw": text.lower(), "paths": paths_set, "basenames": basenames,
-            "prefixes": prefixes, "words": words, "has_task": bool(text.strip())}
+            "stems": stems, "prefixes": prefixes, "words": words, "has_task": bool(text.strip())}
 
 
 def relevance_score(family, params, claim, signals):
@@ -1084,16 +1089,19 @@ def relevance_score(family, params, claim, signals):
     if not signals["has_task"]:
         return 0.0
     score = 0.0
+    stems = signals.get("stems") or ()
     if family == "file_relation":
         src = (p.get("src") or "").lower()
         dst = (p.get("dst") or "").lower()
         s_base, d_base = src.rsplit("/", 1)[-1], dst.rsplit("/", 1)[-1]
         s_dir = src.rsplit("/", 1)[0] if "/" in src else ""
+        s_stem, d_stem = _file_stem(src), _file_stem(dst)
         if src in signals["paths"] or dst in signals["paths"] or src in signals["raw"] or dst in signals["raw"]:
             score += 12.0
         elif s_base in signals["basenames"] or d_base in signals["basenames"]:
             score += 9.0
-        elif _file_stem(src) in signals["words"] or _file_stem(dst) in signals["words"]:
+        elif ((s_stem and s_stem not in _GENERIC_STEMS and (s_stem in signals["words"] or s_stem in stems))
+              or (d_stem and d_stem not in _GENERIC_STEMS and (d_stem in signals["words"] or d_stem in stems))):
             score += 6.0
         elif s_dir and (s_dir in signals["prefixes"] or s_dir in signals["raw"]):
             score += 3.5
@@ -1104,9 +1112,10 @@ def relevance_score(family, params, claim, signals):
         if doc in signals["raw"]:
             return 0.0  # prompt already names this doc explicitly
         if sub and sub != "repo":
-            if sub in signals["prefixes"] or sub in signals["raw"]:
+            if (sub in signals["prefixes"]
+                    or re.search(rf"(?<![a-z0-9_-]){re.escape(sub)}(?![a-z0-9_-])", signals["raw"])):
                 score += 7.0
-            elif sub.split("/", 1)[0] in signals["words"]:
+            elif "/" not in sub and sub in signals["words"]:
                 score += 4.0
         else:
             doc_words = {w for w in re.split(r"[/._-]+", doc) if len(w) >= 4 and w not in _STOP_WORDS}
@@ -1121,7 +1130,7 @@ def relevance_score(family, params, claim, signals):
             stem = _file_stem(req) if req else ""
             if req and (req in signals["raw"] or req.rsplit("/", 1)[-1] in signals["basenames"]):
                 return 10.0
-            if stem and stem in signals["words"]:
+            if stem and stem not in _GENERIC_STEMS and (stem in signals["words"] or stem in stems):
                 return 8.0
             if re.search(r"\.mjs\b|experimental-vm-modules|sourcetextmodule|\besm\b", signals["raw"]):
                 return 6.0

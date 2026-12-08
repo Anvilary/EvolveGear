@@ -206,7 +206,80 @@ def _status_explanations(ctx, inj, unt, tracker, applied):
         notes["loopguard"] = "judge calls paused after a sign-in failure; backstop remains active"
     else:
         notes["loopguard"] = "baseline ready; per-turn reasons cannot be inferred from these totals"
+
+    if cfg.shared_knowledge_dir:
+        shared_note = _shared_explanation(ctx)
+        if shared_note:
+            notes["shared"] = shared_note
     return notes
+
+
+def _shared_explanation(ctx):
+    """Read-only explanation of why validated shared facts are eligible or withheld."""
+    from ..microskills import envfacts
+    facts = shared.list_facts(ctx)
+    validated = [f for f in facts if f.get("state") == "VALIDATED"]
+    if not validated:
+        return ""
+    cfg = ctx.config
+    if cfg.microskills == "off":
+        return f"{len(validated)} validated; withheld because microskills is off"
+    branch = paths.repo_branch(ctx.repo.root)
+    conservative = cfg.microskills_retrieval == "conservative"
+    root_instr = "" if conservative else envfacts._read_root_instructions(ctx.repo.root)
+    allow_fr = str(ctx.env.get("TE_RENDER_FILE_RELATIONS", "")).strip().lower() in (
+        "1", "true", "on", "yes")
+    applicable = []
+    for entry in validated:
+        fam = entry.get("family") or ""
+        params = dict(entry.get("params") or {})
+        confs = len(entry.get("confirm_events") or ())
+        if not shared.is_applicable(entry, repo_root=ctx.repo.root, branch=branch,
+                                    repo_key=ctx.repo.key):
+            continue
+        if not envfacts.fact_applicable_in_repo(fam, params, repo_root=ctx.repo.root,
+                                                root_instructions=root_instr,
+                                                confirm_count=confs):
+            continue
+        applicable.append(entry)
+    if not applicable:
+        return f"{len(validated)} validated, 0 applicable to this checkout"
+    _start_text, start_ids = shared.select_for_injection(
+        ctx, max_facts=cfg.microskills_max_facts, max_tokens=cfg.microskills_max_tokens,
+        cwd=ctx.repo.root, include_file_relations=allow_fr,
+    )
+    can_prompt = bool(ctx.host.prompt_context or ctx.host.ephemeral_prompt_context)
+    if conservative:
+        non_cons = [e for e in applicable
+                    if (e.get("family") or "") not in envfacts.CONSERVATIVE_FAMILIES]
+        exp_ready = sum(1 for e in non_cons
+                        if (e.get("family") or "") != "file_relation" or allow_fr)
+        fr_off = len(non_cons) - exp_ready
+        if not start_ids and non_cons:
+            detail = []
+            if exp_ready:
+                detail.append(f"{exp_ready} need expanded retrieval")
+            if fr_off:
+                detail.append(f"{fr_off} file_relation off")
+            return (f"{len(validated)} validated, {len(applicable)} applicable, 0 eligible under "
+                    f"conservative retrieval ({'; '.join(detail)})")
+        return f"{len(validated)} validated, {len(applicable)} applicable, {len(start_ids)} startup-eligible"
+    prompt_eligible = sum(
+        1 for e in applicable
+        if e.get("id") not in start_ids
+        and ((e.get("family") or "") != "file_relation" or allow_fr)
+    )
+    fr_off = sum(1 for e in applicable if (e.get("family") or "") == "file_relation") if not allow_fr else 0
+    parts = [f"{len(validated)} validated, {len(applicable)} applicable",
+             f"{len(start_ids)} startup"]
+    if prompt_eligible:
+        if can_prompt:
+            parts.append(f"{prompt_eligible} prompt-conditioned on {ctx.host.name}")
+        else:
+            parts.append(f"{prompt_eligible} prompt-only ({ctx.host.name} has no prompt context)")
+    if fr_off:
+        parts.append(f"{fr_off} file_relation off")
+    return "; ".join(parts)
 
 
 def _shared_summary(ctx):
@@ -218,10 +291,17 @@ def _shared_summary(ctx):
         if st in counts:
             counts[st] += 1
         hosts_seen.update((f.get("evidence") or {}).get("distinct_hosts") or ())
-    inj_sessions = len({
-        r.get("session_id") for r in ctx.store.read_lines("events.jsonl")
-        if r.get("kind") == "inject" and int(r.get("shared_facts") or 0) > 0 and r.get("session_id")
-    })
+    events = ctx.store.read_lines("events.jsonl")
+    startup_sessions = {
+        r.get("session_id") for r in events
+        if r.get("kind") == "inject" and not r.get("shadow")
+        and int(r.get("shared_facts") or 0) > 0 and r.get("session_id")
+    }
+    prompt_sessions = {
+        r.get("session_id") for r in events
+        if r.get("kind") == "inject_prompt" and not r.get("shadow")
+        and int(r.get("shared_facts") or 0) > 0 and r.get("session_id")
+    }
     return {
         "enabled": bool(ctx.config.shared_knowledge_dir),
         "total_facts": len(facts),
@@ -230,7 +310,9 @@ def _shared_summary(ctx):
         "invalidated": counts["INVALIDATED"],
         "rejected": counts["REJECTED"],
         "distinct_hosts": sorted(hosts_seen),
-        "injected_sessions": inj_sessions,
+        "injected_sessions": len(startup_sessions | prompt_sessions),
+        "startup_injected_sessions": len(startup_sessions),
+        "prompt_injected_sessions": len(prompt_sessions),
     }
 
 
@@ -332,7 +414,8 @@ def cmd_status(args):
         print(f"  shared       {sh['validated']} validated, {sh['candidate']} candidate, "
               f"{sh['invalidated']} invalidated, {sh['rejected']} rejected; "
               f"hosts={','.join(sh['distinct_hosts']) or '-'}; "
-              f"injected_sessions={sh['injected_sessions']}")
+              f"injected_sessions={sh['injected_sessions']} "
+              f"(startup={sh['startup_injected_sessions']}, prompt={sh['prompt_injected_sessions']})")
     sa = out["sidecall_audit"]
     if sa["total_calls"]:
         print(f"  sidecalls    {sa['total_calls']} call(s) ({sa['ok_calls']} ok, "
