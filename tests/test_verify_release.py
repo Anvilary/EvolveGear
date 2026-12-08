@@ -43,7 +43,7 @@ def test_expected_revision_rejects_mixed_artifacts(tmp_path, monkeypatch):
     monkeypatch.setattr(release_candidate, "REPO", source)
 
     prefix = f"evolvegear-{verify_release.VERSION}"
-    metadata = b"Name: evolvegear\nVersion: 0.1.0\n"
+    metadata = f"Name: evolvegear\nVersion: {verify_release.VERSION}\n".encode()
 
     def write_tar(path, files):
         with tarfile.open(path, "w:gz") as package:

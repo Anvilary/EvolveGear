@@ -19,10 +19,10 @@ mkdir "$work/source" "$work/dist"
 git archive --output="$work/source.tar" "$revision"
 tar -xf "$work/source.tar" -C "$work/source"
 python -m build --no-isolation --outdir "$work/dist" "$work/source"
-python scripts/release_candidate.py build "$revision" "$work/dist/evolvegear-0.1.0-runtime.tar.gz"
+python scripts/release_candidate.py build "$revision" "$work/dist/evolvegear-0.1.1-runtime.tar.gz"
 python scripts/verify_release.py "$work/dist" "$work/dist/RELEASE_ARTIFACT_MANIFEST.json" \
   --expected-revision "$revision"
-(cd "$work/dist" && sha256sum evolvegear-0.1.0* > SHA256SUMS)
+(cd "$work/dist" && sha256sum evolvegear-0.1.1* > SHA256SUMS)
 ```
 
 The runtime archive normalizes ordering, timestamps, modes and ownership. Record the Python, zlib, Git and packaging tool versions. Wheel timestamps follow `SOURCE_DATE_EPOCH`. The sdist also reflects the backend and source file timestamps. A new source commit changes the embedded revision in every artifact, even if the Python runtime behavior is identical.

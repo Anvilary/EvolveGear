@@ -14,8 +14,8 @@ Run the following in a POSIX shell from the directory containing the downloaded 
 
 ```sh
 set -eu
-archive="$PWD/evolvegear-0.1.0-runtime.tar.gz"
-wheel="$PWD/evolvegear-0.1.0-py3-none-any.whl"
+archive="$PWD/evolvegear-0.1.1-runtime.tar.gz"
+wheel="$PWD/evolvegear-0.1.1-py3-none-any.whl"
 printf '%s\n' 'Enter the source commit and runtime SHA-256 on separate lines:'
 read -r revision
 read -r runtime_sha256

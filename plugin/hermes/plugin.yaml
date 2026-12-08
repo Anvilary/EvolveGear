@@ -1,5 +1,5 @@
 name: tokeneconomizer
-version: 0.1.0
+version: 0.1.1
 description: "EvolveGear operational learning for Hermes Agent."
 author: Anvilary Tools
 provides_hooks:

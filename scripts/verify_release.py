@@ -15,7 +15,7 @@ else:
     from release_candidate import COMMIT, REPO, RUNTIME, sha256
 
 UPSTREAM = "7993da53b42288263e2837c96707a2fc30f90066"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 STAMP = "tokeneconomizer/_source_revision.py"
 NATIVE = {
     "codex": ("marketplace", ".codex-plugin", VERSION),

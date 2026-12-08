@@ -17,7 +17,7 @@ hooks; the mechanisms never import it. Stdlib only.
 from .config import EconomizerConfig, InjectionConfig, SpiralConfig, ToolingConfig
 from . import ledger, trace
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = ["EconomizerConfig", "InjectionConfig", "ToolingConfig", "SpiralConfig", "ledger",
            "trace"]

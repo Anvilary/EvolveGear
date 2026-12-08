@@ -54,14 +54,14 @@ jobs:
           git archive --output="$RUNNER_TEMP/source.tar" "$revision"
           tar -xf "$RUNNER_TEMP/source.tar" -C "$RUNNER_TEMP/build-source"
           python -m build --no-isolation --outdir "$PWD/dist" "$RUNNER_TEMP/build-source"
-          python scripts/release_candidate.py build "$revision" dist/evolvegear-0.1.0-runtime.tar.gz
+          python scripts/release_candidate.py build "$revision" dist/evolvegear-0.1.1-runtime.tar.gz
           python scripts/verify_release.py dist "$RUNNER_TEMP/release.json" --expected-revision "$revision"
           python -m venv "$RUNNER_TEMP/evolvegear-venv"
           export TOKENECONOMIZER_HOME="$RUNNER_TEMP/evolvegear-state"
           "$RUNNER_TEMP/evolvegear-venv/bin/python" -m pip install --no-index dist/*.whl
           "$RUNNER_TEMP/evolvegear-venv/bin/evolvegear" --version
           "$RUNNER_TEMP/evolvegear-venv/bin/te" status --host codex --cwd "$RUNNER_TEMP"
-          runtime=dist/evolvegear-0.1.0-runtime.tar.gz
+          runtime=dist/evolvegear-0.1.1-runtime.tar.gz
           python scripts/release_candidate.py init "$RUNNER_TEMP/runtime"
           python scripts/release_candidate.py install "$RUNNER_TEMP/runtime" "$runtime" \
             --sha256 "$(sha256sum "$runtime" | cut -d ' ' -f1)"
